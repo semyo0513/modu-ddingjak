@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 ~$*
+
+# 내려받은 채점 자료(학생 글)는 올리지 않는다
+*.csv
