@@ -1127,7 +1127,8 @@ function dupWork_(st, key) {
 
 /** 작품명 비교용 키: 소문자, 공백·문장부호 제거 */
 function titleKey_(title) {
-  return String(title).toLowerCase().replace(/[\s~`!@#$%^&*()\-_=+\[\]{}\\|;:'",.<>/?·…「」『』《》〈〉:：]/g, '');
+  // 편집기가 잘못 읽지 않도록 백틱(\u0060)과 / 는 이스케이프해 둔다.
+  return String(title).toLowerCase().replace(/[\s~\u0060!@#$%^&*()\-_=+\[\]{}\\|;:'",.<>\/?·…「」『』《》〈〉：]/g, '');
 }
 
 function publicWork_(w) {
@@ -1203,7 +1204,7 @@ function classFolder_(className) {
 /** base64 JPEG를 검사해 반 폴더에 저장하고 '링크가 있는 사용자 보기'로 공유한다. */
 function savePhoto_(b64, card, className) {
   const clean = b64.replace(/^data:image\/jpeg;base64,/, '');
-  if (!/^[A-Za-z0-9+/=]+$/.test(clean)) throw new AppError('INVALID', '사진 형식이 올바르지 않아요.');
+  if (!/^[A-Za-z0-9+\/=]+$/.test(clean)) throw new AppError('INVALID', '사진 형식이 올바르지 않아요.');
   let bytes;
   try {
     bytes = Utilities.base64Decode(clean);
