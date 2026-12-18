@@ -1,0 +1,8 @@
+# 학교 문서·로컬 개발 파일은 공개 저장소에 올리지 않는다
+*.docx
+*.hwp
+test/.dev-pins.json
+node_modules/
+.DS_Store
+Thumbs.db
+~$*
